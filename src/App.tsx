@@ -342,7 +342,7 @@ export default function App() {
                     {packFormat === 'bottle' ? (
                       <BottleViewer3D
                         carton={activeHeroCarton}
-                        scale={0.46}
+                        scale={0.43}
                         autoSpin={false}
                         hideControls={false}
                         stageHeight={420}
@@ -496,15 +496,15 @@ export default function App() {
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                         <span style={{ font: "700 10px 'JetBrains Mono', monospace", background: carton.roof, color: carton.roofink, padding: '4px 8px', borderRadius: '99px', border: '1px solid var(--ink)' }}>
-                          {carton.id === 'custom-empty' ? 'YOUR BRAND SPOT' : 'BRAND CASE STUDY'} · {packFormat.toUpperCase()}
+                          {carton.id === 'custom-empty' ? 'YOUR BRAND SPOT' : 'BRAND CASE STUDY'} · {packFormat === 'bottle' ? 'PET BOTTLE' : 'CARTON'}
                         </span>
                         <a
-                          href={`/cartons/carton-${carton.id === 'custom-empty' ? 'template' : carton.id}.html`}
+                          href={packFormat === 'bottle' ? '/cartons/bottle-template.html' : `/cartons/carton-${carton.id === 'custom-empty' ? 'template' : carton.id}.html`}
                           target="_blank"
                           rel="noreferrer"
                           style={{ font: "700 11px 'DM Sans', sans-serif", color: 'var(--blue)', textDecoration: 'none' }}
                         >
-                          Flat Dieline ↗
+                          {packFormat === 'bottle' ? 'Bottle Label Strip ↗' : 'Flat Dieline ↗'}
                         </a>
                       </div>
                       <h3 style={{ font: "900 28px 'Space Grotesk', sans-serif", margin: '6px 0 4px', letterSpacing: '-0.8px' }}>
@@ -517,7 +517,7 @@ export default function App() {
 
                     <div style={{ background: '#F6F3EC', border: '1.5px solid var(--ink)', borderRadius: '16px', overflow: 'hidden', padding: '10px 0' }}>
                       {packFormat === 'bottle' ? (
-                        <BottleViewer3D carton={carton} scale={0.46} autoSpin={false} stageHeight={410} translateYOffset={0} />
+                        <BottleViewer3D carton={carton} scale={0.42} autoSpin={false} stageHeight={410} translateYOffset={0} />
                       ) : (
                         <InteractiveCarton3D carton={carton} scale={0.36} autoSpin={false} stageHeight={410} translateYOffset={0} />
                       )}
@@ -826,13 +826,22 @@ export default function App() {
 
                   <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', paddingTop: '10px', borderTop: '1px dashed #ccc' }}>
                     <a
-                      href="/cartons/carton-template.html"
+                      href={packFormat === 'bottle' ? '/cartons/bottle-template.html' : '/cartons/carton-template.html'}
                       target="_blank"
                       rel="noreferrer"
                       className="btn lime"
                       style={{ textDecoration: 'none', padding: '12px 18px', fontSize: '12px' }}
                     >
-                      OPEN FULL TEMPLATE GENERATOR ↗
+                      OPEN {packFormat === 'bottle' ? 'BOTTLE' : 'CARTON'} TEMPLATE GENERATOR ↗
+                    </a>
+                    <a
+                      href={packFormat === 'bottle' ? '/cartons/carton-template.html' : '/cartons/bottle-template.html'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn"
+                      style={{ textDecoration: 'none', background: '#fff', padding: '12px 16px', fontSize: '12px' }}
+                    >
+                      OR EDIT {packFormat === 'bottle' ? 'CARTON' : 'PET BOTTLE'} WRAP ↗
                     </a>
                     <button
                       className="btn dark"
@@ -846,22 +855,39 @@ export default function App() {
 
                 {/* Live Template Preview Container */}
                 <div style={{ background: '#fff', border: '2.5px solid var(--ink)', borderRadius: '24px', padding: '24px', boxShadow: '8px 8px 0 var(--ink)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                  <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                    <span style={{ font: "700 11px 'JetBrains Mono', monospace", textTransform: 'uppercase', color: 'var(--blue)' }}>
-                      ✦ LIVE 3D TEMPLATE PREVIEW
-                    </span>
+                  <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ display: 'inline-flex', background: '#EDEAE2', padding: '3px', borderRadius: '99px', border: '1.5px solid var(--ink)' }}>
+                      <button
+                        type="button"
+                        style={{ padding: '4px 10px', borderRadius: '99px', border: 'none', background: packFormat === 'carton' ? 'var(--ink)' : 'transparent', color: packFormat === 'carton' ? '#fff' : 'var(--ink)', fontSize: '10px', fontWeight: 800, cursor: 'pointer' }}
+                        onClick={() => setPackFormat('carton')}
+                      >
+                        📦 Carton
+                      </button>
+                      <button
+                        type="button"
+                        style={{ padding: '4px 10px', borderRadius: '99px', border: 'none', background: packFormat === 'bottle' ? 'var(--blue)' : 'transparent', color: packFormat === 'bottle' ? '#fff' : 'var(--ink)', fontSize: '10px', fontWeight: 800, cursor: 'pointer' }}
+                        onClick={() => setPackFormat('bottle')}
+                      >
+                        🍾 PET Bottle
+                      </button>
+                    </div>
                     <a
-                      href="/cartons/carton-template.html"
+                      href={packFormat === 'bottle' ? '/cartons/bottle-template.html' : '/cartons/carton-template.html'}
                       target="_blank"
                       rel="noreferrer"
                       style={{ font: "700 11px 'DM Sans'", color: 'var(--ink)', textDecoration: 'underline' }}
                     >
-                      Launch Full-Screen Editor ↗
+                      Launch Full-Screen {packFormat === 'bottle' ? 'Bottle' : 'Carton'} Editor ↗
                     </a>
                   </div>
 
                     <div style={{ width: '100%', background: '#EDEAE2', borderRadius: '16px', border: '1.5px solid var(--ink)', padding: '12px 0' }}>
-                      <InteractiveCarton3D carton={SPONSOR_CARTONS[0]} scale={0.36} autoSpin={true} stageHeight={410} translateYOffset={0} />
+                      {packFormat === 'bottle' ? (
+                        <BottleViewer3D carton={SPONSOR_CARTONS[0]} scale={0.42} autoSpin={true} stageHeight={410} translateYOffset={0} />
+                      ) : (
+                        <InteractiveCarton3D carton={SPONSOR_CARTONS[0]} scale={0.36} autoSpin={true} stageHeight={410} translateYOffset={0} />
+                      )}
                     </div>
 
                   <div style={{ marginTop: '16px', textAlign: 'center', fontSize: '12px', color: '#666' }}>
@@ -889,7 +915,11 @@ export default function App() {
                     <h3>GENTLE &<br />MINDFUL<br />HYDRATION.</h3>
                     <p>Therapy circles, soft peach gables, and open dialogue.</p>
                     <div style={{ marginTop: '20px' }}>
-                      <InteractiveCarton3D carton={SPONSOR_CARTONS[1]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      {packFormat === 'bottle' ? (
+                        <BottleViewer3D carton={SPONSOR_CARTONS[1]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      ) : (
+                        <InteractiveCarton3D carton={SPONSOR_CARTONS[1]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      )}
                     </div>
                   </div>
                   <div className="foot"><span>For the plot.</span><b>♡</b></div>
@@ -900,7 +930,11 @@ export default function App() {
                     <h3>CREATORS.<br />ESCRW.<br />METRICS.</h3>
                     <p>Electric violet packaging. Escrow paid per view.</p>
                     <div style={{ marginTop: '20px' }}>
-                      <InteractiveCarton3D carton={SPONSOR_CARTONS[2]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      {packFormat === 'bottle' ? (
+                        <BottleViewer3D carton={SPONSOR_CARTONS[2]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      ) : (
+                        <InteractiveCarton3D carton={SPONSOR_CARTONS[2]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      )}
                     </div>
                   </div>
                   <div className="foot"><span>Stay sharp, bro.</span><b>✳</b></div>
@@ -911,7 +945,11 @@ export default function App() {
                     <h3>NO MIDDLEMEN.<br />OWN YOUR<br />AUDIENCE.</h3>
                     <p>Cosmic dark purple radial packaging with custom QR.</p>
                     <div style={{ marginTop: '20px' }}>
-                      <InteractiveCarton3D carton={SPONSOR_CARTONS[0]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      {packFormat === 'bottle' ? (
+                        <BottleViewer3D carton={SPONSOR_CARTONS[6] || SPONSOR_CARTONS[0]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      ) : (
+                        <InteractiveCarton3D carton={SPONSOR_CARTONS[0]} scale={0.28} autoSpin={true} hideControls={true} stageHeight={270} />
+                      )}
                     </div>
                   </div>
                   <div className="foot"><span>Choose your own vibe.</span><b>☺</b></div>
@@ -1425,19 +1463,29 @@ export default function App() {
                       <div className="twocol">
                         <section className="panel">
                           <div className="panelhead">
-                            <h3>3D Carton Proof · {creativeCarton.name}</h3>
-                            <a
-                              href={`/cartons/carton-${creativeCarton.id === 'custom-empty' ? 'template' : creativeCarton.id}.html`}
-                              target="_blank"
-                              rel="noreferrer"
-                              style={{ font: "700 11px 'DM Sans'", color: 'var(--blue)' }}
-                            >
-                              Open Full Flat Wrap ↗
-                            </a>
+                            <h3>3D {packFormat === 'bottle' ? 'Bottle' : 'Carton'} Proof · {creativeCarton.name}</h3>
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                              <div style={{ display: 'inline-flex', background: '#EDEAE2', padding: '2px', borderRadius: '99px', border: '1px solid var(--ink)' }}>
+                                <button type="button" style={{ padding: '3px 8px', borderRadius: '99px', border: 'none', background: packFormat === 'carton' ? 'var(--ink)' : 'transparent', color: packFormat === 'carton' ? '#fff' : 'var(--ink)', fontSize: '10px', fontWeight: 800, cursor: 'pointer' }} onClick={() => setPackFormat('carton')}>Carton</button>
+                                <button type="button" style={{ padding: '3px 8px', borderRadius: '99px', border: 'none', background: packFormat === 'bottle' ? 'var(--blue)' : 'transparent', color: packFormat === 'bottle' ? '#fff' : 'var(--ink)', fontSize: '10px', fontWeight: 800, cursor: 'pointer' }} onClick={() => setPackFormat('bottle')}>Bottle</button>
+                              </div>
+                              <a
+                                href={packFormat === 'bottle' ? '/cartons/bottle-template.html' : `/cartons/carton-${creativeCarton.id === 'custom-empty' ? 'template' : creativeCarton.id}.html`}
+                                target="_blank"
+                                rel="noreferrer"
+                                style={{ font: "700 11px 'DM Sans'", color: 'var(--blue)' }}
+                              >
+                                Open Full Wrap ↗
+                              </a>
+                            </div>
                           </div>
 
                           <div style={{ background: '#f0eee5', border: '1.5px dashed var(--ink)', padding: '16px', borderRadius: '16px' }}>
-                            <InteractiveCarton3D carton={creativeCarton} scale={0.46} autoSpin={true} stageHeight={470} />
+                            {packFormat === 'bottle' ? (
+                              <BottleViewer3D carton={creativeCarton} scale={0.46} autoSpin={true} stageHeight={450} />
+                            ) : (
+                              <InteractiveCarton3D carton={creativeCarton} scale={0.46} autoSpin={true} stageHeight={470} />
+                            )}
                           </div>
 
                           <div className="actions" style={{ marginTop: '14px' }}>

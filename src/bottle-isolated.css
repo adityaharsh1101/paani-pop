@@ -1,0 +1,387 @@
+/* Isolated exact styles from PaaniPop bottle-template.html (scoped under .pp-bottle-root) */
+.pp-bottle-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+.pp-bottle-root .bstage {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  perspective: 1600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pp-bottle-root .bstage:active {
+  cursor: grabbing;
+}
+
+.pp-bottle-root .bwrap {
+  position: relative;
+  margin: auto;
+}
+
+.pp-bottle-root .bottle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 900px;
+  transform-origin: 0 0;
+}
+
+.pp-bottle-root .bottle svg.body {
+  position: absolute;
+  inset: 0;
+  width: 300px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.pp-bottle-root .cyl {
+  position: absolute;
+  left: 150px;
+  top: 500px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.pp-bottle-root .slice {
+  position: absolute;
+  top: -160px;
+  height: 320px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pp-bottle-root .slice > .lbl {
+  position: absolute;
+  top: 0;
+}
+
+.pp-bottle-root .shade {
+  position: absolute;
+  left: 16px;
+  top: 340px;
+  width: 268px;
+  height: 320px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.12) 12%,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 255, 255, 0.28) 33%,
+    rgba(255, 255, 255, 0) 44%,
+    rgba(0, 0, 0, 0) 66%,
+    rgba(0, 0, 0, 0.16) 84%,
+    rgba(0, 0, 0, 0.48) 100%
+  );
+  border-radius: 3px;
+}
+
+/* Label wrap strip: 840x320 across 4 zones of 210px each */
+.pp-bottle-root .lbl {
+  display: flex;
+  width: 840px;
+  height: 320px;
+  text-align: left;
+}
+
+.pp-bottle-root .zone {
+  width: 210px;
+  height: 320px;
+  padding: 14px 13px 11px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(175deg, var(--bg1) 0%, var(--bg2) 100%);
+  color: var(--b-ink);
+  font-family: "DM Sans", sans-serif;
+  box-sizing: border-box;
+}
+
+.pp-bottle-root .zone .h {
+  font-family: var(--hfont);
+  font-weight: var(--hweight);
+  font-stretch: var(--hstretch);
+  font-style: var(--hstyle);
+  text-transform: var(--hcase);
+  letter-spacing: var(--hls);
+}
+
+.pp-bottle-root .zone h2.h {
+  font-size: var(--hsize);
+  line-height: 1;
+  margin: 0;
+  color: var(--b-ink);
+}
+
+.pp-bottle-root .zone h3.h {
+  font-size: 18px;
+  line-height: 1.05;
+  margin: 4px 0 0;
+  color: var(--b-ink);
+}
+
+.pp-bottle-root .zone .acc {
+  color: var(--acc);
+}
+
+.pp-bottle-root .zone .kick {
+  font: 700 9.5px/1.25 "JetBrains Mono", monospace;
+  letter-spacing: 1.2px;
+  color: var(--acc);
+  text-transform: uppercase;
+}
+
+.pp-bottle-root .zone .sub {
+  font-size: 11.5px;
+  line-height: 1.38;
+  margin: 8px 0 0;
+  color: var(--b-ink);
+}
+
+.pp-bottle-root .zone .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.pp-bottle-root .zone .tags span {
+  border: 1.2px solid currentColor;
+  border-radius: 99px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pp-bottle-root .zone .blogo {
+  max-width: var(--logow);
+  max-height: 46px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+}
+
+.pp-bottle-root .zone .name {
+  font-family: var(--hfont);
+  font-weight: var(--hweight);
+  font-stretch: var(--hstretch);
+  font-style: var(--hstyle);
+  font-size: 21px;
+  line-height: 1;
+}
+
+.pp-bottle-root .zone .items {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.pp-bottle-root .zone .it {
+  display: flex;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.pp-bottle-root .zone .it:before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acc);
+  margin-top: 4px;
+}
+
+.pp-bottle-root .zone .card {
+  background: var(--card);
+  border: 1px solid var(--cardb);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.pp-bottle-root .zone .step {
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  align-items: flex-start;
+}
+
+.pp-bottle-root .zone .step .n {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--b-ink);
+  color: var(--bg1);
+  font: 800 10px/20px "JetBrains Mono", monospace;
+  text-align: center;
+}
+
+.pp-bottle-root .zone .quote {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font: italic 500 12.5px/1.3 Fraunces, serif;
+}
+
+.pp-bottle-root .zone .stat {
+  font-family: var(--hfont);
+  font-weight: var(--hweight);
+  font-stretch: var(--hstretch);
+  font-size: 34px;
+  line-height: 0.95;
+  color: var(--acc);
+  margin-top: 8px;
+}
+
+.pp-bottle-root .zone .note {
+  background: var(--b-ink);
+  color: var(--bg1);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 9.5px;
+  line-height: 1.35;
+  margin-top: 6px;
+}
+
+.pp-bottle-root .zone .foot {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.pp-bottle-root .zone .qrrow {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+.pp-bottle-root .zone .qr {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.pp-bottle-root .zone .qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pp-bottle-root .zone .qr .noqr {
+  font: 700 8px/1.3 "JetBrains Mono", monospace;
+  color: #161616;
+  text-align: center;
+  border: 1.5px dashed #161616;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.pp-bottle-root .zone .qrlabel {
+  font: 700 10px/1.35 "JetBrains Mono", monospace;
+}
+
+.pp-bottle-root .zone .contacts {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.pp-bottle-root .zone .contacts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  word-break: break-all;
+  line-height: 1.2;
+}
+
+.pp-bottle-root .zone .contacts svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pp-bottle-root .zone .legal {
+  font-size: 8.5px;
+  line-height: 1.35;
+  opacity: 0.85;
+  border-top: 1px solid currentColor;
+  padding-top: 5px;
+  margin-top: 6px;
+}
+
+.pp-bottle-root .zone .ppm {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1.5px solid currentColor;
+  padding-top: 5px;
+  font: 700 8.5px/1 "JetBrains Mono", monospace;
+}
+
+.pp-bottle-root .zone .ppm b {
+  font: 900 12px/1 Archivo, sans-serif;
+  font-stretch: 80%;
+}
+
+.pp-bottle-root .zone .adhere {
+  border: 1.5px dashed currentColor;
+  border-radius: 8px;
+  padding: 5px 7px;
+  display: grid;
+  gap: 1px;
+  margin-top: 6px;
+  line-height: 1.25;
+}
+
+.pp-bottle-root .zone .adhere b {
+  font: 800 8.5px/1.2 "JetBrains Mono", monospace;
+  letter-spacing: 0.8px;
+}
+
+.pp-bottle-root .zone .adhere .adl {
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.pp-bottle-root .zone .adhere .adc {
+  font-size: 9px;
+  font-weight: 600;
+  word-break: break-all;
+}
