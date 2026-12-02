@@ -1,8 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, Fragment } from 'react';
 import { Search, X } from 'lucide-react';
 import { initialCampaigns, type Campaign, money } from './data';
 import { SPONSOR_CARTONS, InteractiveCarton3D, type SponsorCartonData } from './components/CartonViewer3D';
 import { BottleViewer3D } from './components/BottleViewer3D';
+import { ECOSYSTEM_REGISTRY, fetchLiveEcosystem, getOperatorNotice } from './data/ecosystem.generated';
 
 type Mode = 'brand' | 'ops';
 type PackFormat = 'carton' | 'bottle';
@@ -13,6 +14,11 @@ export default function App() {
   const [brandPage, setBrandPage] = useState('overview');
   const [opsPage, setOpsPage] = useState('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [ecosystem, setEcosystem] = useState(ECOSYSTEM_REGISTRY);
+
+  useEffect(() => {
+    fetchLiveEcosystem().then(setEcosystem);
+  }, []);
 
   // Packaging Format Selection: 'carton' (Tetra Pak / Paperboard) vs 'bottle' (100% Recyclable PET)
   const [packFormat, setPackFormat] = useState<PackFormat>('carton');
@@ -1125,7 +1131,7 @@ export default function App() {
             {/* Sidebar Navigation */}
             <aside className="side">
               <div className="side-brand">
-                <b id="sideTitle">{portalMode === 'brand' ? 'GOODMOOD™' : 'PAANI POP / OPS'}</b>
+                <b id="sideTitle">{portalMode === 'brand' ? 'GOODMOOD' : 'PAANI POP / OPS'}</b>
                 <p id="sideSub">{portalMode === 'brand' ? 'BRAND WORKSPACE · INDIA' : 'INTERNAL CONTROL ROOM'}</p>
               </div>
 
@@ -1850,12 +1856,23 @@ export default function App() {
           </div>
           <div style={{ margin: '25px 0 15px', fontSize: '11px', color: '#aaa', lineHeight: 1.6 }}>
             <div>
-              © 2026 HASHLILLY (OPC) PRIVATE LIMITED. Deskai, LillyPost, Soulamore, Terraclaw, That's Missing, BoozedIN, SyncNode, Telegram Drive, God's Eye, Rojgaar, Wardrobe, Metro Connect, and PAANI POP are trademarks of HASHLILLY (OPC) PRIVATE LIMITED.
+              {getOperatorNotice('PAANI POP')}
+            </div>
+            <div style={{ marginTop: '6px' }}>
+              Ecosystem ({ecosystem.projects.length} products):{' '}
+              {ecosystem.projects.map((p, idx) => (
+                <Fragment key={p.id}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: '#ddd', textDecoration: 'underline' }}>
+                    {p.name}
+                  </a>
+                  {idx < ecosystem.projects.length - 1 && ' · '}
+                </Fragment>
+              ))}
             </div>
             <div style={{ marginTop: '8px' }}>
-              HASHLILLY (OPC) PRIVATE LIMITED | CIN: U62099PB2026OPC068567 | Reg No: UDYAM-PB-20-0003915 <br />
-              Registered Address: 399, MANNAT ENCLAVE -2, BHABAT SUB TEHSIL, Zirakpur, Rajpura, Mohali- 140603, Punjab <br />
-              Grievance Officer: tech.hashlilly@gmail.com | Advertising automation platforms, software engineering, and experimental laboratory systems.
+              {ecosystem.legalEntity.name} | CIN: {ecosystem.legalEntity.cin} | Reg No: {ecosystem.legalEntity.udyam} <br />
+              Registered Address: {ecosystem.legalEntity.address} <br />
+              Grievance Officer: {ecosystem.legalEntity.grievanceEmail} | {ecosystem.legalEntity.mission}
             </div>
           </div>
           <div className="footer-bottom">
