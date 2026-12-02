@@ -110,7 +110,7 @@ export default function App() {
             <>
               <a href="#why" onClick={() => setMobileMenuOpen(false)}>THE IDEA</a>
               <a href="#cartons-showcase" onClick={() => setMobileMenuOpen(false)}>3D MODELS</a>
-              <a href="#pricing-calculator" onClick={() => setMobileMenuOpen(false)}>RATE CARD & COSTS</a>
+              <a href="#pricing-calculator" onClick={() => setMobileMenuOpen(false)}>PRICING</a>
               <a href="#template-builder" onClick={() => setMobileMenuOpen(false)}>DESIGN STUDIO</a>
               <a href="#editions" onClick={() => setMobileMenuOpen(false)}>THE VIBES</a>
               <a href="#how" onClick={() => setMobileMenuOpen(false)}>HOW IT WORKS</a>
@@ -179,7 +179,7 @@ export default function App() {
                       PACKAGING FORMAT:
                     </span>
                     <span style={{ font: "700 10px 'JetBrains Mono', monospace", background: packFormat === 'bottle' ? 'var(--blue)' : 'var(--lime)', color: packFormat === 'bottle' ? '#fff' : 'var(--ink)', padding: '3px 8px', borderRadius: '99px', border: '1px solid var(--ink)' }}>
-                      {packFormat === 'bottle' ? 'PET BOTTLE (₹13.50/u)' : 'PAPER CARTON (₹18.00/u)'}
+                      {packFormat === 'bottle' ? 'PET BOTTLE · FROM ₹13.50/u' : 'PAPER CARTON · FROM ₹18.00/u'}
                     </span>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
@@ -545,15 +545,15 @@ export default function App() {
             </div>
           </section>
 
-          {/* Pricing & Cost Transparency Section (Priced As Per Their Exact Cost) */}
+          {/* Client-Facing Sponsor Rate Card & Package Pricing */}
           <section id="pricing-calculator" style={{ background: '#fff', padding: '90px 0', borderBottom: '2px solid var(--ink)' }}>
             <div className="wrap">
               <div className="section-head reveal visible">
                 <div>
-                  <div className="eyebrow">TRANSPARENT ECONOMICS & SPONSOR RATE CARD</div>
-                  <h2>Priced as per their cost. Exactly.</h2>
+                  <div className="eyebrow">SPONSOR RATE CARD & CAMPAIGN PACKAGES</div>
+                  <h2>Pick your format.<br />See what it costs you.</h2>
                 </div>
-                <p>We believe in radical clarity. Water bottles and paperboard cartons have fundamentally different production economics, procurement MOQs, and logistics. See the breakdown below.</p>
+                <p>All-inclusive campaign pricing for brands and event partners. Every package includes custom 360° packaging design, compliant labelling, QR landing setup, and direct venue delivery.</p>
               </div>
 
               {/* Package Batch Size Selector */}
@@ -572,7 +572,7 @@ export default function App() {
                   }}
                   onClick={() => setPricingQty(1000)}
                 >
-                  ⚡ 1,000 UNITS (Micro-Drop)
+                  ⚡ 1,000 UNITS (Pilot Drop)
                 </button>
                 <button
                   type="button"
@@ -588,7 +588,7 @@ export default function App() {
                   }}
                   onClick={() => setPricingQty(2400)}
                 >
-                  ★ 2,400 UNITS (Custom Label MOQ · Recommended)
+                  ★ 2,400 UNITS (Custom Brand Run · Popular)
                 </button>
                 <button
                   type="button"
@@ -604,71 +604,73 @@ export default function App() {
                   }}
                   onClick={() => setPricingQty(10000)}
                 >
-                  🚀 10,000 UNITS (Enterprise City Takeover)
+                  🚀 10,000 UNITS (City Takeover)
                 </button>
               </div>
 
-              {/* Side-by-Side Dual Pricing Cards: Plastic Bottle vs Carton */}
+              {/* Side-by-Side Client Package Cards: PET Bottle vs Paperboard Carton */}
               <div className="pricing-dual-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
-                {/* 1. Recyclable PET Bottle Card */}
+                {/* 1. Recyclable PET Bottle Client Package */}
                 <div style={{ border: '2.5px solid var(--ink)', borderRadius: '24px', padding: '30px', background: '#F4F8FF', boxShadow: '8px 8px 0 var(--ink)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                       <span className="pill" style={{ background: 'var(--blue)', color: '#fff', border: '1.5px solid var(--ink)' }}>
                         🍾 500 ML RECYCLABLE PET BOTTLE
                       </span>
                       <span style={{ font: "700 11px 'DM Mono', monospace", color: '#555' }}>
-                        MOQ: 2,400 UNITS
+                        {pricingQty === 1000 ? 'REUSABLE / PILOT RUN' : 'CUSTOM WRAP · 7–10 DAYS'}
                       </span>
                     </div>
 
                     <div style={{ margin: '20px 0 12px' }}>
-                      <span style={{ fontSize: '13px', color: '#666', fontWeight: 700 }}>SPONSOR FEE PER BOTTLE</span>
+                      <span style={{ fontSize: '13px', color: '#666', fontWeight: 700 }}>ALL-IN SPONSOR RATE</span>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
                         <span style={{ font: "900 48px/1 'Space Grotesk', sans-serif", letterSpacing: '-2px' }}>
                           ₹{pricingQty === 1000 ? '15.00' : pricingQty === 2400 ? '14.00' : '13.50'}
                         </span>
                         <span style={{ font: "700 14px 'DM Mono', monospace", color: '#666' }}>/ bottle</span>
                       </div>
-                      <p style={{ margin: '6px 0 0', fontSize: '12px', color: '#555' }}>
-                        + ₹{pricingQty === 1000 ? '2,500' : pricingQty === 2400 ? '3,500' : '5,000'} plate setup fee · Total: ₹{pricingQty === 1000 ? '17,500' : pricingQty === 2400 ? '37,100' : '1,40,000'}
+                      <div style={{ marginTop: '10px', padding: '10px 14px', background: '#fff', borderRadius: '12px', border: '1.5px solid var(--ink)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: '#444' }}>
+                          Total Campaign Investment ({pricingQty.toLocaleString()} bottles + setup)
+                        </span>
+                        <b style={{ font: "900 18px 'Space Grotesk', sans-serif", color: 'var(--blue)' }}>
+                          ₹{pricingQty === 1000 ? '17,500' : pricingQty === 2400 ? '37,100' : '1,40,000'}
+                        </b>
+                      </div>
+                      <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#666' }}>
+                        Includes ₹{pricingQty === 1000 ? '2,500' : pricingQty === 2400 ? '3,500' : '5,000'} one-time label setup & print prepress · Excludes applicable GST
                       </p>
                     </div>
 
                     <div style={{ borderTop: '1.5px dashed var(--ink)', paddingTop: '16px', marginTop: '16px' }}>
                       <span style={{ font: "800 11px 'DM Mono', monospace", color: 'var(--blue)', textTransform: 'uppercase' }}>
-                        EXACT COST BREAKDOWN (AT ₹6.50 BASE PROCUREMENT):
+                        WHAT YOUR BRAND GETS:
                       </span>
                       <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0', fontSize: '13px', display: 'grid', gap: '8px' }}>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Bottle Procurement (500 ml filled & sealed)</span>
-                          <b>₹{pricingQty === 1000 ? '6,500' : pricingQty === 2400 ? '15,600' : '65,000'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Full-color 360° wraparound brand label (205 × 78 mm)</span>
+                          <b style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Corrugated Outer Cartons & Secondary Packing</span>
-                          <b>₹{pricingQty === 1000 ? '250' : pricingQty === 2400 ? '600' : '2,500'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Color-matched screw cap + tamper-evident neck seal</span>
+                          <b style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>QC Rejects & Transit Damage Reserve (2%)</span>
-                          <b>₹{pricingQty === 1000 ? '135' : pricingQty === 2400 ? '324' : '1,350'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Dedicated QR destination & campaign scan tracking</span>
+                          <b style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Commercial Logistics & Tata Ace Dispatch</span>
-                          <b>₹{pricingQty === 1000 ? '2,500' : pricingQty === 2400 ? '4,500' : '10,000'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Delhi NCR commercial venue delivery & unloading crew</span>
+                          <b style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Event Runners & Unloading Handlers</span>
-                          <b>₹{pricingQty === 1000 ? '1,500' : pricingQty === 2400 ? '3,000' : '28,300'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Certified 500 ml filling & FSSAI label compliance review</span>
+                          <b style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Creative Coordination & FSSAI Compliance</span>
-                          <b>₹{pricingQty === 1000 ? '1,000' : pricingQty === 2400 ? '1,500' : '2,000'}</b>
-                        </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #c8d8f0', paddingTop: '6px', fontWeight: 800 }}>
-                          <span>Total Unit Operating Cost</span>
-                          <span style={{ color: 'var(--blue)' }}>
-                            ₹{pricingQty === 1000 ? '11.88' : pricingQty === 2400 ? '10.63' : '10.91'}/u
-                          </span>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Post-drop distribution & handover summary report</span>
+                          <b style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
                       </ul>
                     </div>
@@ -676,77 +678,79 @@ export default function App() {
 
                   <div style={{ marginTop: '20px' }}>
                     <div style={{ background: '#fff', padding: '12px', borderRadius: '12px', border: '1px solid var(--ink)', marginBottom: '14px', fontSize: '12px' }}>
-                      💡 <b>Best for:</b> High-volume sports tournaments, tech summits, outdoor campus festivals, and mass lead generation with fast 7-day turnaround.
+                      💡 <b>Best for:</b> Sports tournaments, tech conferences, outdoor college fests, marathons, and high-volume sampling with rapid turnaround.
                     </div>
                     <button
                       className="btn blue"
                       style={{ width: '100%', padding: '14px' }}
-                      onClick={() => scrollToContact(`500 ml PET Bottle (${pricingQty} units)`)}
+                      onClick={() => scrollToContact(`500 ml PET Bottle (${pricingQty.toLocaleString()} units · ₹${pricingQty === 1000 ? '17,500' : pricingQty === 2400 ? '37,100' : '1,40,000'})`)}
                     >
-                      ORDER PET BOTTLE DROP ↗
+                      BOOK PET BOTTLE CAMPAIGN ↗
                     </button>
                   </div>
                 </div>
 
-                {/* 2. Paperboard Gable-Top Carton Card */}
+                {/* 2. Paperboard Gable-Top Carton Client Package */}
                 <div style={{ border: '2.5px solid var(--ink)', borderRadius: '24px', padding: '30px', background: '#F8F6EF', boxShadow: '8px 8px 0 var(--ink)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                       <span className="pill" style={{ background: 'var(--lime)', color: 'var(--ink)', border: '1.5px solid var(--ink)' }}>
                         📦 500 ML PAPERBOARD CARTON
                       </span>
                       <span style={{ font: "700 11px 'DM Mono', monospace", color: '#555' }}>
-                        MOQ: 5,000 UNITS
+                        SIGNATURE 4-SIDE · 14–18 DAYS
                       </span>
                     </div>
 
                     <div style={{ margin: '20px 0 12px' }}>
-                      <span style={{ fontSize: '13px', color: '#666', fontWeight: 700 }}>SPONSOR FEE PER CARTON</span>
+                      <span style={{ fontSize: '13px', color: '#666', fontWeight: 700 }}>ALL-IN SPONSOR RATE</span>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
                         <span style={{ font: "900 48px/1 'Space Grotesk', sans-serif", letterSpacing: '-2px' }}>
                           ₹{pricingQty === 1000 ? '22.00' : pricingQty === 2400 ? '19.50' : '18.00'}
                         </span>
                         <span style={{ font: "700 14px 'DM Mono', monospace", color: '#666' }}>/ carton</span>
                       </div>
-                      <p style={{ margin: '6px 0 0', fontSize: '12px', color: '#555' }}>
-                        + ₹{pricingQty === 1000 ? '4,000' : pricingQty === 2400 ? '5,000' : '7,500'} die plate fee · Total: ₹{pricingQty === 1000 ? '26,000' : pricingQty === 2400 ? '51,800' : '1,87,500'}
+                      <div style={{ marginTop: '10px', padding: '10px 14px', background: '#fff', borderRadius: '12px', border: '1.5px solid var(--ink)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: '#444' }}>
+                          Total Campaign Investment ({pricingQty.toLocaleString()} cartons + die)
+                        </span>
+                        <b style={{ font: "900 18px 'Space Grotesk', sans-serif", color: 'var(--ink)' }}>
+                          ₹{pricingQty === 1000 ? '26,000' : pricingQty === 2400 ? '51,800' : '1,87,500'}
+                        </b>
+                      </div>
+                      <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#666' }}>
+                        Includes ₹{pricingQty === 1000 ? '4,000' : pricingQty === 2400 ? '5,000' : '7,500'} custom print plate & die setup · Excludes applicable GST
                       </p>
                     </div>
 
                     <div style={{ borderTop: '1.5px dashed var(--ink)', paddingTop: '16px', marginTop: '16px' }}>
                       <span style={{ font: "800 11px 'DM Mono', monospace", color: '#886000', textTransform: 'uppercase' }}>
-                        EXACT COST BREAKDOWN (AT ₹10.50 BASE CARTON PROCUREMENT):
+                        WHAT YOUR BRAND GETS:
                       </span>
                       <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0', fontSize: '13px', display: 'grid', gap: '8px' }}>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Aseptic Carton Laminate & Specialized Filling</span>
-                          <b>₹{pricingQty === 1000 ? '10,500' : pricingQty === 2400 ? '25,200' : '1,05,000'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>4 full printable billboard panels + colored gable roof</span>
+                          <b style={{ color: '#2b7a0b', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>FSC-Certified Board & 4-Side Offset Coating</span>
-                          <b>₹{pricingQty === 1000 ? '1,200' : pricingQty === 2400 ? '2,800' : '11,000'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>FSC-certified sustainable paperboard packaging</span>
+                          <b style={{ color: '#2b7a0b', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Damage & Pressure Seal Reserve (3%)</span>
-                          <b>₹{pricingQty === 1000 ? '350' : pricingQty === 2400 ? '840' : '3,500'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Custom QR activation station & interactive campaign link</span>
+                          <b style={{ color: '#2b7a0b', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Climate-Controlled Courier & Direct Freight</span>
-                          <b>₹{pricingQty === 1000 ? '3,500' : pricingQty === 2400 ? '6,500' : '15,000'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Coordinated multi-venue dispatch & handover team</span>
+                          <b style={{ color: '#2b7a0b', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Event Runners & Unloading Handlers</span>
-                          <b>₹{pricingQty === 1000 ? '1,500' : pricingQty === 2400 ? '3,000' : '28,300'}</b>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Print-ready dieline engineering & compliance verification</span>
+                          <b style={{ color: '#2b7a0b', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span>Dieline Proofing & FSSAI Verification</span>
-                          <b>₹{pricingQty === 1000 ? '1,500' : pricingQty === 2400 ? '2,000' : '3,000'}</b>
-                        </li>
-                        <li style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #ded9cb', paddingTop: '6px', fontWeight: 800 }}>
-                          <span>Total Unit Operating Cost</span>
-                          <span style={{ color: 'var(--ink)' }}>
-                            ₹{pricingQty === 1000 ? '18.55' : pricingQty === 2400 ? '16.80' : '16.58'}/u
-                          </span>
+                        <li style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                          <span>Verified venue receipt & campaign reconciliation report</span>
+                          <b style={{ color: '#2b7a0b', whiteSpace: 'nowrap' }}>✓ Included</b>
                         </li>
                       </ul>
                     </div>
@@ -754,14 +758,14 @@ export default function App() {
 
                   <div style={{ marginTop: '20px' }}>
                     <div style={{ background: '#fff', padding: '12px', borderRadius: '12px', border: '1px solid var(--ink)', marginBottom: '14px', fontSize: '12px' }}>
-                      🌿 <b>Best for:</b> Luxury boutique weddings, ESG conferences, VIP lounges, design-forward brands, and eco-conscious brand statements.
+                      🌿 <b>Best for:</b> Boutique weddings, ESG & sustainability summits, VIP lounges, fashion pop-ups, and editorial brand moments.
                     </div>
                     <button
                       className="btn lime"
                       style={{ width: '100%', padding: '14px' }}
-                      onClick={() => scrollToContact(`500 ml Paperboard Carton (${pricingQty} units)`)}
+                      onClick={() => scrollToContact(`500 ml Paperboard Carton (${pricingQty.toLocaleString()} units · ₹${pricingQty === 1000 ? '26,000' : pricingQty === 2400 ? '51,800' : '1,87,500'})`)}
                     >
-                      ORDER CARTON DROP ↗
+                      BOOK CARTON CAMPAIGN ↗
                     </button>
                   </div>
                 </div>
@@ -1791,8 +1795,8 @@ export default function App() {
                   {opsPage === 'finance' && (
                     <div>
                       <div className="mainhead">
-                        <div><h2>Numbers don't lie.</h2><p>Campaign cashflow and contribution, without mixing up revenue and profit.</p></div>
-                        <button className="btn" onClick={() => showToast('Finance summary exported.')}>↓ Export</button>
+                        <div><h2>Numbers don't lie.</h2><p>Campaign cashflow, internal COGS, and contribution margin (Staff Only).</p></div>
+                        <button className="btn" onClick={() => showToast('Finance & unit economics summary exported.')}>↓ Export</button>
                       </div>
                       <div className="grid">
                         <div className="stat"><label>Invoiced</label><strong>₹12.5L</strong><small>Current month</small></div>
@@ -1811,6 +1815,84 @@ export default function App() {
                               <tr><td><b>Campus Reset</b></td><td>₹1.50L</td><td>₹1.14L</td><td>₹36k</td><td><span className="tag">Quote</span></td></tr>
                             </tbody>
                           </table>
+                        </div>
+                      </section>
+
+                      {/* Internal Unit Economics & Procurement Cost Calculator (moved from public site) */}
+                      <section className="panel">
+                        <div className="panelhead">
+                          <h3>Internal Unit Economics & COGS Reference</h3>
+                          <span className="status orange">INTERNAL ONLY · DO NOT SHARE PUBLICLY</span>
+                        </div>
+                        <p className="mini" style={{ marginBottom: '14px' }}>
+                          Planning reference based on Delhi NCR pilot procurement models (<code>docs/UNIT_ECONOMICS_INTERNAL.md</code>). Toggle batch size to inspect supplier costs vs sponsor rate card margins.
+                        </p>
+
+                        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+                          {[1000, 2400, 10000].map(q => (
+                            <button
+                              key={q}
+                              type="button"
+                              className={`btn ${pricingQty === q ? 'lime' : ''}`}
+                              style={{ padding: '7px 14px', fontSize: '11px' }}
+                              onClick={() => setPricingQty(q)}
+                            >
+                              {q.toLocaleString()} units {q === 2400 ? '(MOQ)' : ''}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="twocol">
+                          <div style={{ border: '1.5px solid var(--ink)', borderRadius: '14px', padding: '16px', background: '#F4F8FF' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                              <b>🍾 500 ml PET Bottle Model</b>
+                              <span className="tag">Base ₹6.50/u</span>
+                            </div>
+                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '12px', display: 'grid', gap: '6px' }}>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Sponsor Revenue ({pricingQty} × ₹{pricingQty === 1000 ? '15' : pricingQty === 2400 ? '14' : '13.50'} + setup)</span><b>₹{pricingQty === 1000 ? '17,500' : pricingQty === 2400 ? '37,100' : '1,40,000'}</b></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Bottle Procurement (₹6.50/unit)</span><span>₹{pricingQty === 1000 ? '6,500' : pricingQty === 2400 ? '15,600' : '65,000'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Secondary Packing (₹0.25/unit)</span><span>₹{pricingQty === 1000 ? '250' : pricingQty === 2400 ? '600' : '2,500'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Damage / QC Reserve (2%)</span><span>₹{pricingQty === 1000 ? '135' : pricingQty === 2400 ? '324' : '1,350'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Outbound Vehicle + Crew / Associate</span><span>₹{pricingQty === 1000 ? '4,000' : pricingQty === 2400 ? '7,500' : '38,300'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Creative & Campaign Admin</span><span>₹{pricingQty === 1000 ? '1,000' : pricingQty === 2400 ? '1,500' : '2,000'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #c8d8f0', paddingTop: '6px', fontWeight: 800 }}>
+                                <span>Total Operating Cost ({pricingQty === 1000 ? '₹11.89' : pricingQty === 2400 ? '₹10.64' : '₹10.92'}/u)</span>
+                                <span>₹{pricingQty === 1000 ? '11,885' : pricingQty === 2400 ? '25,524' : '1,09,150'}</span>
+                              </li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between', color: '#1b6e24', fontWeight: 800 }}>
+                                <span>Expected Contribution Margin</span>
+                                <span>₹{pricingQty === 1000 ? '5,615 (32.1%)' : pricingQty === 2400 ? '11,576 (31.2%)' : '30,850 (22.0%)'}</span>
+                              </li>
+                            </ul>
+                            {pricingQty === 1000 && (
+                              <p className="mini" style={{ marginTop: '8px', color: '#b42318' }}>
+                                Warning: 1,000 custom bottles against 2,400 supplier MOQ creates ₹21,524 cash outlay unless excess 1,400 stock is reusable.
+                              </p>
+                            )}
+                          </div>
+
+                          <div style={{ border: '1.5px solid var(--ink)', borderRadius: '14px', padding: '16px', background: '#F8F6EF' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                              <b>📦 500 ml Paperboard Carton Model</b>
+                              <span className="tag">Base ₹10.50/u</span>
+                            </div>
+                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '12px', display: 'grid', gap: '6px' }}>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Sponsor Revenue ({pricingQty} × ₹{pricingQty === 1000 ? '22' : pricingQty === 2400 ? '19.50' : '18'} + die)</span><b>₹{pricingQty === 1000 ? '26,000' : pricingQty === 2400 ? '51,800' : '1,87,500'}</b></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Aseptic Laminate & Filling (₹10.50/u)</span><span>₹{pricingQty === 1000 ? '10,500' : pricingQty === 2400 ? '25,200' : '1,05,000'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>FSC Board & Offset Coating</span><span>₹{pricingQty === 1000 ? '1,200' : pricingQty === 2400 ? '2,800' : '11,000'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Seal & Pressure Damage Reserve (3%)</span><span>₹{pricingQty === 1000 ? '350' : pricingQty === 2400 ? '840' : '3,500'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Protected Freight + Event Runners</span><span>₹{pricingQty === 1000 ? '5,000' : pricingQty === 2400 ? '9,500' : '43,300'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between' }}><span>Dieline Proofing & FSSAI Admin</span><span>₹{pricingQty === 1000 ? '1,500' : pricingQty === 2400 ? '2,000' : '3,000'}</span></li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #ded9cb', paddingTop: '6px', fontWeight: 800 }}>
+                                <span>Total Operating Cost ({pricingQty === 1000 ? '₹18.55' : pricingQty === 2400 ? '₹16.81' : '₹16.58'}/u)</span>
+                                <span>₹{pricingQty === 1000 ? '18,550' : pricingQty === 2400 ? '40,340' : '1,65,800'}</span>
+                              </li>
+                              <li style={{ display: 'flex', justifyContent: 'space-between', color: '#1b6e24', fontWeight: 800 }}>
+                                <span>Expected Contribution Margin</span>
+                                <span>₹{pricingQty === 1000 ? '7,450 (28.7%)' : pricingQty === 2400 ? '11,460 (22.1%)' : '21,700 (11.6%)'}</span>
+                              </li>
+                            </ul>
+                          </div>
                         </div>
                       </section>
                     </div>
