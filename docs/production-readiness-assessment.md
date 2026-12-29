@@ -1,4 +1,4 @@
-﻿# Production Readiness Assessment — Paani - Pop
+# Production Readiness Assessment — Paani - Pop
 
 - **Audited:** 2026-12-29T11:30:13Z
 - **Branch / Commit:** `main` @ `2e3c23e`
